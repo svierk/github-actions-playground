@@ -1,6 +1,6 @@
 # ☁️ Salesforce DX Project Starter Kit
 
-![GitHub CI](https://github.com/svierk/sfdx-project-starter-kit/actions/workflows/ci.yml/badge.svg)
+[![Validation](https://github.com/svierk/github-actions-playground/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/svierk/github-actions-playground/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=svierk_sfdx-project-starter-kit&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=svierk_sfdx-project-starter-kit)
 [![codecov](https://codecov.io/gh/svierk/sfdx-project-starter-kit/branch/main/graph/badge.svg?token=J09EQWRADE)](https://codecov.io/gh/svierk/sfdx-project-starter-kit)
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fsvierk%2Fsfdx-project-starter-kit.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fsvierk%2Fsfdx-project-starter-kit?ref=badge_shield)
@@ -47,7 +47,7 @@ sf lightning generate component --type lwc -n helloWorld -d force-app/main/defau
 
 ### Git hooks
 
-The project includes client-side pre-commit git hooks using [husky](https://github.com/typicode/husky) and [lint-staged](https://github.com/okonet/lint-staged). After installing all project dependencies, Prettier, Linter and unit tests are automatically executed before each commit.
+The project includes client-side pre-commit git hooks using [husky](https://github.com/typicode/husky) and [lint-staged](https://github.com/lint-staged/lint-staged). After installing all project dependencies, Prettier, ESLint and the unit tests of the changed components run automatically before each commit.
 
 ### Prettier
 
@@ -116,7 +116,7 @@ npm run server:lwc
 To debug and troubleshoot Lightning Web Components, in addition to enabling [Debug Mode in Salesforce](https://developer.salesforce.com/docs/component-library/documentation/en/lwc/lwc.debug_mode_enable), you should also configure the following settings in [Chrome Dev Tools](https://developer.salesforce.com/docs/component-library/documentation/en/lwc/lwc.debug_dev_tools):
 
 - Enable custom formatters under Settings --> Preferences
-- User the Ignore List to ignore framework code while troubleshooting. Add the following two patterns under Settings --> Ignore List:
+- Use the Ignore List to ignore framework code while troubleshooting. Add the following two patterns under Settings --> Ignore List:
 
   - `/aura_prod.*.js$`
   - `/components/.*.js$`
