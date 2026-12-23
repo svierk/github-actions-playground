@@ -11,8 +11,44 @@ permissions:
   contents: read
 
 jobs:
+  # Pull requests from forks have no access to secrets, so they run a
+  # secret-free, static-only pipeline. This job runs *only* in that context.
+  static:
+    name: Static Checks
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+        with:
+          persist-credentials: false
+      - name: Select Node Version
+        uses: svierk/get-node-version@main
+      - name: Install Dependencies
+        run: npm install --ignore-scripts
+      - name: Code Review
+        uses: svierk/sfdx-code-review@main
+        with:
+          code-analyzer: false # needs the SF CLI, which this job does not install
+          prettier: true
+          eslint: true
+          prettier-command: npm run prettier:verify
+          eslint-command: npm run lint:sonar
+      # LWC tests need neither the SF CLI nor an org.
+      - name: Run LWC Tests
+        uses: svierk/sfdx-run-tests@main
+        with:
+          apex: false
+          lwc: true
+          flow: false
+          lwc-test-command: npm run test:unit:coverage
+
+  # Pushes, manual runs and internal pull requests (including Dependabot) run
+  # the full validation against the org. This job runs in every context except
+  # pull requests from forks.
   validation:
     name: Validation
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     # Every run deploys to and tests in the same org, and Salesforce refuses a
     # test run while another one is queued there. Runs wait for each other
